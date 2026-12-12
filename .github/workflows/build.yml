@@ -15,18 +15,22 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
+      - name: Configure Git for SHA-256
+        run: |
+          git config --global protocol.version 2
+          git config --global core.repositoryFormatVersion 1
+          git config --global objectFormat sha256
+
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          # Явно указываем скачать код по тегу релиза
-          ref: ${{ github.event.release.tag_name }}
-          # Отключаем мелкое клонирование, чтобы подтянулись все теги
+          ref: ${{ github.event.release.tag_name || github.ref }}
           fetch-depth: 0
 
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod   # читает версию из go.mod автоматически
+          go-version-file: go.mod
           cache-dependency-path: go.sum
 
       - name: Download dependencies
@@ -37,7 +41,7 @@ jobs:
 
       - name: Build
         env:
-          CGO_ENABLED: 1          # Fyne требует CGO даже на нативной Windows-сборке
+          CGO_ENABLED: 1
         run: go build -ldflags="-s -w -H=windowsgui" -o xssymlinker.exe .
 
       - name: Package Windows (zip)
@@ -61,12 +65,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Configure Git for SHA-256
+        run: |
+          git config --global protocol.version 2
+          git config --global core.repositoryFormatVersion 1
+          git config --global objectFormat sha256
+
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          # Явно указываем скачать код по тегу релиза
-          ref: ${{ github.event.release.tag_name }}
-          # Отключаем мелкое клонирование, чтобы подтянулись все теги
+          ref: ${{ github.event.release.tag_name || github.ref }}
           fetch-depth: 0
 
       - name: Setup Go
