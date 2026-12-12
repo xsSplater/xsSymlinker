@@ -1,0 +1,29 @@
+{
+	"FixedFileInfo": {
+		"FileVersion": {
+			"Major": 1,
+			"Minor": 0,
+			"Patch": 0,
+			"Build": 0
+		},
+		"ProductVersion": {
+			"Major": 1,
+			"Minor": 0,
+			"Patch": 0,
+			"Build": 0
+		},
+		"FileType": "01"
+	},
+	"StringFileInfo": {
+		"Comments": "Quickly create a Symlink on Windows and Linux.",
+		"CompanyName": "Rogue & Co",
+		"FileDescription": "xsSymlinker",
+		"InternalName": "xsSymlinker.exe",
+		"LegalCopyright": "© xsSplater 2026",
+		"OriginalFilename": "xsSymlinker.exe",
+		"ProductName": "xsSymlinker"
+	},
+	"VarFileInfo": {
+		"Translation": [1033, 1252]
+	}
+}

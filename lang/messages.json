@@ -1,0 +1,82 @@
+{
+	"app_title": {
+		"en": "xsSymlinker",
+		"ru": "xsSymlinker"
+	},
+	"lbl_language": {
+		"en": "Language",
+		"ru": "Язык"
+	},
+	"lbl_source": {
+		"en": "Source:",
+		"ru": "Источник:"
+	},
+	"lbl_dest": {
+		"en": "Destination:",
+		"ru": "Назначение:"
+	},
+	"ph_source": {
+		"en": "Path to the source folder (future symlink)",
+		"ru": "Путь к исходной папке (будущий симлинк)"
+	},
+	"ph_dest": {
+		"en": "Path where the symlink will be created",
+		"ru": "Путь, где будет создан симлинк"
+	},
+	"btn_browse": {
+		"en": " ",
+		"ru": " "
+	},
+	"btn_create": {
+		"en": "Create Symlink",
+		"ru": "Создать симлинк"
+	},
+	"btn_exit": {
+		"en": "Exit",
+		"ru": "Выход"
+	},
+	"err_both_paths": {
+		"en": "Both paths must be filled",
+		"ru": "Оба пути должны быть заполнены"
+	},
+	"err_source_not_exist": {
+		"en": "Source folder does not exist:\n%s",
+		"ru": "Исходная папка не существует:\n%s"
+	},
+	"err_dest_exists": {
+		"en": "File at destination already exists:\n%s",
+		"ru": "Файл по пути назначения уже существует:\n%s"
+	},
+	"err_create_dest_dir": {
+		"en": "Failed to create destination directory:\n%v",
+		"ru": "Не удалось создать папку назначения:\n%v"
+	},
+	"err_create_symlink": {
+		"en": "Error creating symlink:\n%v",
+		"ru": "Ошибка создания симлинка:\n%v"
+	},
+	"err_symlink_win_hint": {
+		"en": "\n\n(On Windows, creating symlinks may require running as Administrator or enabling 'Developer Mode')",
+		"ru": "\n\n(В Windows для создания симлинков может потребоваться запуск от имени Администратора или включённый 'Режим разработчика')"
+	},
+	"err_trash_failed": {
+		"en": "Failed to move folder to Trash:\n%v",
+		"ru": "Не удалось переместить папку в корзину:\n%v"
+	},
+	"confirm_replace_title": {
+		"en": "Replace Folder?",
+		"ru": "Заменить папку?"
+	},
+	"confirm_replace_msg": {
+		"en": "A folder already exists at:\n%s\n\nMove it to Trash and create the symlink?",
+		"ru": "По пути назначения уже есть папка:\n%s\n\nПереместить её в корзину и создать симлинк?"
+	},
+	"success_title": {
+		"en": "Success",
+		"ru": "Успех"
+	},
+	"success_msg": {
+		"en": "Symlink created successfully!\n\nFrom: %s\nTo: %s",
+		"ru": "Симлинк успешно создан!\n\nОткуда: %s\nКуда: %s"
+	}
+}

@@ -1,0 +1,30 @@
+# Скомпилированные бинарники
+*.exe
+*.exe~
+Servo-Modquisitor-2
+
+# Логи
+app.log
+
+# Сгенерированные ресурсы (syso)
+rsrc_windows_*.syso
+
+# Временные файлы fyne
+fyne_metadata_init.go
+
+# Папка для vscode
+.vscode/
+
+# Сборка
+dist/
+temp_extract/
+*.exe
+
+# Конфиг
+config.json
+oauth_tokens.json
+nexus_versions.json
+mod_load_order.txt
+
+# bash
+build.sh
