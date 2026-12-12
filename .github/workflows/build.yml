@@ -3,7 +3,7 @@ name: Build xsSymlinker
 on:
   release:
     types: [published]
-  workflow_dispatch:
+  workflow_dispatch: # Позволяет запускать сборку вручную (кнопка Run workflow)
 
 permissions:
   contents: write
@@ -15,14 +15,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - name: Configure Git for SHA-256
-        run: |
-          git config --global protocol.version 2
-          git config --global core.repositoryFormatVersion 1
-          git config --global objectFormat sha256
-
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6 # v6 умеет работать с SHA-256 репозиториями
         with:
           ref: ${{ github.event.release.tag_name || github.ref }}
           fetch-depth: 0
@@ -65,12 +59,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Configure Git for SHA-256
-        run: |
-          git config --global protocol.version 2
-          git config --global core.repositoryFormatVersion 1
-          git config --global objectFormat sha256
-
       - name: Checkout code
         uses: actions/checkout@v6
         with:
@@ -125,6 +113,7 @@ jobs:
     name: Attach artifacts to Release
     needs: [build-windows, build-linux]
     runs-on: ubuntu-latest
+    # Этот шаг сработает ТОЛЬКО при создании релиза, при ручном запуске он будет пропущен
     if: github.event_name == 'release'
     steps:
       - name: Download all artifacts
