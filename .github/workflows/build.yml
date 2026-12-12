@@ -17,6 +17,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          # Явно указываем скачать код по тегу релиза
+          ref: ${{ github.event.release.tag_name }}
+          # Отключаем мелкое клонирование, чтобы подтянулись все теги
+          fetch-depth: 0
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -58,6 +63,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          # Явно указываем скачать код по тегу релиза
+          ref: ${{ github.event.release.tag_name }}
+          # Отключаем мелкое клонирование, чтобы подтянулись все теги
+          fetch-depth: 0
 
       - name: Setup Go
         uses: actions/setup-go@v5
