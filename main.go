@@ -356,17 +356,18 @@ func createSymlink(source, dest string, win fyne.Window) {
 					if !ok {
 						return
 					}
+
+					// Отправляем старую папку в корзину
 					if err := moveToTrash(dest); err != nil {
 						dialog.ShowError(errors.New(msg("err_trash_failed", err)), win)
 						return
 					}
+
+					// После успешного удаления создаем симлинк
 					doCreateSymlink(source, dest, win)
 				},
 				win,
 			)
-			return
-		} else {
-			dialog.ShowError(errors.New(msg("err_dest_exists", dest)), win)
 			return
 		}
 	}
